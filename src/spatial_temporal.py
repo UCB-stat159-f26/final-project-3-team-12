@@ -87,3 +87,42 @@ def normalize_location(series: pd.Series) -> pd.Series:
         return text if text else "UNKNOWN"
 
     return series.apply(_clean_one)
+
+
+
+def label_academic_period(dates: pd.Series) -> pd.Series:
+    """Classify dates into UC Berkeley 'In Session' vs. 'Break' periods (2024-2025).
+
+    Handles both timezone-naive and timezone-aware datetime Series. Dates falling
+    within UC Berkeley Spring/Fall semester windows (instruction start through
+    final exams) are labeled ``'In Session'``; winter, spring, and summer breaks
+    are labeled ``'Break'``.
+
+    Args:
+        dates (pd.Series): Series of datetime-like values or parseable date strings.
+
+    Returns:
+        pd.Series: Series with categorical labels ``'In Session'``, ``'Break'``,
+            or ``'Unknown'``.
+    """
+    dt = pd.to_datetime(dates, errors="coerce")
+    if getattr(dt.dt, "tz", None) is not None:
+        dt = dt.dt.tz_localize(None)
+    dt = dt.dt.normalize()
+
+    # UC Berkeley 2024-2025 semester windows (first day of instruction -> end of finals)
+    semesters = [
+        ("2024-01-16", "2024-05-10"),  # Spring 2024
+        ("2024-08-28", "2024-12-20"),  # Fall 2024
+        ("2025-01-21", "2025-05-16"),  # Spring 2025
+        ("2025-08-27", "2025-12-19"),  # Fall 2025
+    ]
+
+    in_session = pd.Series(False, index=dt.index)
+    for start, end in semesters:
+        in_session |= (dt >= pd.Timestamp(start)) & (dt <= pd.Timestamp(end))
+
+    labels = pd.Series("Break", index=dt.index)
+    labels[in_session] = "In Session"
+    labels[dt.isna()] = "Unknown"
+    return labels
