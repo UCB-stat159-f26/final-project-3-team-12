@@ -1,0 +1,4 @@
+measure,game_avg,non_game_avg,p_value
+traffic_stops,5.8,7.5,0.242
+collisions,2.2,2.0,0.755
+calls,172.7,176.3,0.682
