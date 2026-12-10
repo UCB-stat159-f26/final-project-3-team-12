@@ -31,7 +31,7 @@ The analysis uses three public BPD datasets, stored unmodified in `data/raw/`:
 | Collision Data | `collisions.csv` | [Traffic Safety](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety) |
 | Calls for Service | `calls_for_service.csv` | [Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats) |
 
-The raw files cover different periods (the stop data starts in 2024, while collisions and calls go back further), so every analysis restricts the data to **January 2024 through December 2025**. All analyses use the same fixed snapshot of the files in this repository, so results do not change when BPD updates its portal. (Download date: ______.)
+The raw files cover different periods (the stop data starts in 2024, while collisions and calls go back further), so every analysis restricts the data to **January 2024 through December 2025**. All analyses use the same fixed snapshot of the files in this repository, so results do not change when BPD updates its portal.
 
 ### Data  
 
