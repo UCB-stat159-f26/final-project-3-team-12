@@ -1,0 +1,7 @@
+AI Documentation - Team 12 (STAT 159 Final Project)
+
+Lisa: I used Claude (Anthropic) for question 6 for some Git commands, debugging, and plot changes. It helped me confirm the Cal home football dates.
+
+Jolene: (add your AI use here, or write "no AI used")
+
+Yoonha: (add your AI use here, or write "no AI used")
