@@ -1,0 +1,115 @@
+# Final Project: Berkeley Police Transparency Data Analysis
+
+**How do traffic stops, traffic collisions, and calls for service in Berkeley relate to each other in time and place?**
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-12/HEAD)
+
+**Authors:** Jolene, Lisa and Yoonha (Team 12)
+**Course:** STAT 159, UC Berkeley, Fall 2026
+
+## Launch
+
+    git clone https://github.com/UCB-stat159-f26/final-project-3-team-12.git
+    cd final-project-3-team-12
+    make env
+    conda activate stat159-final
+    make all
+
+Or launch the project in your browser with the Binder badge above.
+
+## Overview
+
+The Berkeley Police Department (BPD) publishes open records through its Transparency Hub. This project combines three of those datasets (stops, collisions, and calls for service) to ask where and when these events happen, and whether they move together. Each team member investigated two questions. The analysis covers spatial hotspots, academic-calendar effects, time-of-day and weekday patterns, monthly trends, and game-day effects.
+
+## Data
+
+The analysis uses three public BPD datasets, stored unmodified in `data/raw/`:
+
+| Dataset | File | Source page |
+|---|---|---|
+| Stop Data | `stops.csv` | [Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data) |
+| Collision Data | `collisions.csv` | [Traffic Safety](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety) |
+| Calls for Service | `calls_for_service.csv` | [Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats) |
+
+The raw files cover different periods (the stop data starts in 2024, while collisions and calls go back further), so every analysis restricts the data to **January 2024 through December 2025**. All analyses use the same fixed snapshot of the files in this repository, so results do not change when BPD updates its portal. (Download date: ______.)
+
+### Data  
+
+- **Stops are counted once per stop, not once per person.** The stop file has one row per person stopped, so we deduplicate on the stop record ID.
+- **Traffic stops** are stops with a traffic violation type recorded.
+- **Calls for service timestamps are converted to Pacific time** before assigning calendar dates, because the raw timestamps are in UTC.
+- **Injury collisions** are those with a Minor, Possible, Serious, or Fatal injury severity. **Severe collisions** are Serious or Fatal.
+
+## Research Questions
+
+| # | Question | Author | Notebook |
+|---|----------|--------|----------|
+| 1 | Do high-collision blocks correspond to areas with more traffic stops and calls for service? | Jolene | `notebooks/jolene_spatial_academic.ipynb` |
+| 2 | How do collisions, calls, and stops shift between UC Berkeley semesters and breaks? | Jolene | `notebooks/jolene_spatial_academic.ipynb` |
+| 3 | How do day vs. night ratios differ across stops, collisions, and calls? | Yoonha | (to be added) |
+| 4 | How do volume and composition shift between weekdays and weekends? | Yoonha | (to be added) |
+| 5 | Do months with more traffic stops show fewer injury or severe collisions, in the same month or the next? | Lisa | `notebooks/stops_vs_injury_collisions.ipynb` |
+| 6 | How do daily stops, collisions, and calls on Cal home football Saturdays compare with non-game Saturdays? | Lisa | `notebooks/football_saturdays.ipynb` |
+
+## Team Member Findings
+
+- **Q1-Q2 (Jolene):** (add)
+- **Q3-Q4 (Yoonha):** (add)
+- **Q5:** Monthly traffic stops were not correlated with injury collisions in the same month (r = -0.18, p = 0.39) or the next month (r = 0.17, p = 0.45). Results for severe collisions were similar. With only 24 monthly points, a modest effect could be missed.
+- **Q6:** Across 32 fall Saturdays (12 home game days), none of the differences was significant where traffic stops averaged 5.8 on game days vs. 7.5 otherwise (p = 0.24), collisions 2.2 vs. 2.0 (p = 0.76), and calls 172.7 vs. 176.3 (p = 0.68).
+
+See each notebook for the full analysis, figures, and limitations.
+
+## Repository Structure
+
+    final-project-3-team-12/
+    ├── data/
+    │   ├── raw/                  # original BPD CSV files
+    │   └── processed/            # saved tables produced by the notebooks
+    ├── figures/                  # saved figures used in the report
+    ├── notebooks/                # analysis notebooks, main narrative, contributions
+    ├── src/                      # reusable functions with docstrings
+    ├── tests/                    # pytest tests for the functions in src/
+    ├── ai-documentation.txt      # how our group used AI tools
+    ├── environment.yml           # conda environment
+    ├── instructions.md           # assignment requirements
+    ├── LICENSE                   # license terms
+    ├── Makefile                  # env, all, and test targets
+    └── README.md                 # this file
+
+## Reproducing The Analysis
+
+Create or update the conda environment, then activate it:
+
+    make env
+    conda activate stat159-final
+
+Run every notebook from top to bottom:
+
+    make all
+
+Run the tests:
+
+    make test
+
+Notebooks save their tables to `data/processed/` and their figures to `figures/`, so the main narrative notebook can load them without recomputing. Any step that uses randomness sets a fixed random seed.
+
+## Testing
+
+Reusable functions in `src/` are tested with pytest. With the environment activated, run `make test` or `python -m pytest tests -q` from the repository root.
+
+## Limitations
+
+- Several analyses rest on small samples (24 monthly points, 12 game days), so they have limited power to detect modest effects.
+- Results show association, not cause and effect.
+- Stop, collision, and call records come from different BPD systems and may define locations and categories differently.
+
+## Collaboration
+
+We each worked on our own branch and merged into `main` through pull requests. Each member's contributions and reflections are in [`notebooks/author_contributions.ipynb`](notebooks/author_contributions.ipynb).
+
+## Licensing
+
+- **Code:** MIT License (see `LICENSE`).
+- **Text and figures we created:** Creative Commons Attribution 4.0 International.
+- **Data:** the original BPD datasets remain subject to the data provider's terms.
