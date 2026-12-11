@@ -1,0 +1,13 @@
+name: stat159-project3
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - pandas=3.0.5
+  - matplotlib=3.11.1
+  - jupyterlab
+  - nbconvert
+  - ipykernel
+  - pytest
