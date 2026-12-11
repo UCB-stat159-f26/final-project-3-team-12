@@ -1,0 +1,21 @@
+version: 1
+project:
+  title: Berkeley Police Transparency Data Analysis
+  github: https://github.com/UCB-stat159-f26/final-project-3-team-12
+  toc:
+    - file: README.md
+      title: Project overview
+    - title: Analysis notebooks
+      children:
+        - file: notebooks/jolene_spatial_academic.ipynb
+          title: Hotspots and academic calendar
+        - file: notebooks/time_patterns.ipynb
+          title: Day, night, and weekly patterns
+        - file: notebooks/stops_vs_injury_collisions.ipynb
+          title: Traffic stops and injury collisions
+        - file: notebooks/football_saturdays.ipynb
+          title: Cal football Saturdays
+    - file: notebooks/author_contributions.ipynb
+      title: Team contributions
+site:
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip

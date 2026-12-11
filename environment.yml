@@ -13,3 +13,6 @@ dependencies:
   - jupyter
   - ipykernel
   - nbconvert
+  - pip
+  - pip:
+      - mystmd
