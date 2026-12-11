@@ -108,8 +108,13 @@ Reusable functions in `src/` are tested with pytest. With the environment activa
 
 We each worked on our own branch and merged into `main` through pull requests. Each member's contributions and reflections are in [`notebooks/author_contributions.ipynb`](notebooks/author_contributions.ipynb).
 
-## Licensing
+## License & Citation
 
-- **Code:** MIT License (see `LICENSE`).
-- **Text and figures we created:** Creative Commons Attribution 4.0 International.
-- **Data:** the original BPD datasets remain subject to the data provider's terms.
+This repository follows the Reproducible Research Standard (Stodden, 2009), separating licensing terms across software, written/visual media, and underlying data:
+
+- **Code (`src/`, `tests/`, `Makefile`, and notebook code cells):** Licensed under the **BSD 3-Clause License** (see the root [`LICENSE`](LICENSE) file for full terms).
+- **Narrative Text, Figures, and Processed Tables (`figures/`, `data/processed/`, and notebook Markdown):** Licensed under the **Creative Commons Attribution 4.0 International License ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))**. You are free to share and adapt these materials provided appropriate credit is given.
+- **Raw Data (`data/raw/`):** The underlying public safety datasets originate from the **Berkeley Police Department (BPD) Transparency Hub** and remain subject to the City of Berkeley's public data terms of use.
+
+### Suggested Citation
+> Kim, Y., Liem, L. & Seng, J. (2026). *Traffic Enforcement, Collisions, and Campus Activity in Berkeley (2024–2025)*. STAT 159/259 Final Project (Team 12), University of California, Berkeley. https://github.com/UCB-stat159-f26/final-project-3-team-12
