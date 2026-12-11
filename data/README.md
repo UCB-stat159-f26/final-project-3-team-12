@@ -2,7 +2,7 @@
 
 The raw files are snapshots of Berkeley Police Department public data.
 
-- stopes.csv: https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/078f7d987228453ca30cf7a99311d8de/about
+- stops.csv: https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/078f7d987228453ca30cf7a99311d8de/about
 
 - collisions.csv: https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/fcb1720b81844fed9d2212ffe2f35c74
 
