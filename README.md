@@ -46,15 +46,15 @@ The raw files cover different periods (the stop data starts in 2024, while colli
 |---|----------|--------|----------|
 | 1 | Do high-collision blocks correspond to areas with more traffic stops and calls for service? | Jolene | `notebooks/jolene_spatial_academic.ipynb` |
 | 2 | How do collisions, calls, and stops shift between UC Berkeley semesters and breaks? | Jolene | `notebooks/jolene_spatial_academic.ipynb` |
-| 3 | How do day vs. night ratios differ across stops, collisions, and calls? | Yoonha | (to be added) |
-| 4 | How do volume and composition shift between weekdays and weekends? | Yoonha | (to be added) |
+| 3 | How do day/night ratios differ across traffic stops, collisions, and traffic-related calls? | Yoonha | [Time patterns](notebooks/time_patterns.ipynb) |
+| 4 | How do daily volume and composition differ between Monday-Thursday and Friday-Sunday? | Yoonha | [Time patterns](notebooks/time_patterns.ipynb) |
 | 5 | Do months with more traffic stops show fewer injury or severe collisions, in the same month or the next? | Lisa | `notebooks/stops_vs_injury_collisions.ipynb` |
 | 6 | How do daily stops, collisions, and calls on Cal home football Saturdays compare with non-game Saturdays? | Lisa | `notebooks/football_saturdays.ipynb` |
 
 ## Team Member Findings
 
 - **Q1-Q2 (Jolene):** (add)
-- **Q3-Q4 (Yoonha):** (add)
+- **Q3-Q4 Time-of-day and weekday patterns:** Daytime records accounted for 56.2% of traffic stops, 69.5% of collisions, and 62.2% of traffic-related calls. Compared with Monday-Thursday, Friday-Sunday daily averages were 24.6% lower for traffic stops, 11.5% lower for collisions, and 7.5% lower for all calls for service. Equipment violations made up a larger share of weekend traffic stops (22.0%) than weekday stops (14.2%). These results describe recorded activity and do not establish causal effects or differences in traffic risk.
 - **Q5:** Monthly traffic stops were not correlated with injury collisions in the same month (r = -0.18, p = 0.39) or the next month (r = 0.17, p = 0.45). Results for severe collisions were similar. With only 24 monthly points, a modest effect could be missed.
 - **Q6:** Across 32 fall Saturdays (12 home game days), none of the differences was significant where traffic stops averaged 5.8 on game days vs. 7.5 otherwise (p = 0.24), collisions 2.2 vs. 2.0 (p = 0.76), and calls 172.7 vs. 176.3 (p = 0.68).
 
