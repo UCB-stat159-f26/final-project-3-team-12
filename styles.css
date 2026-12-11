@@ -1,0 +1,9 @@
+.analysis-cards .myst-card {
+  border-top: 3px solid #278278;
+  border-radius: 0.9rem;
+}
+
+.analysis-cards .myst-card a {
+  font-weight: 600;
+  text-underline-offset: 0.18em;
+}
