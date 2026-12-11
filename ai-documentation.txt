@@ -2,6 +2,6 @@ AI Documentation - Team 12 (STAT 159 Final Project)
 
 Lisa: I used Claude (Anthropic) for question 6 for some Git commands, debugging, and plot changes. It helped me confirm the Cal home football dates.
 
-Jolene: (add your AI use here, or write "no AI used")
+Jolene: I used Gemini (Google) for help with Git branch/pull request commands, debugging regex patterns for street name cleaning, fixing seaborn plotting syntax warnings, and confirming the 2024–2025 UC Berkeley academic calendar semester dates.
 
-Yoonha: (add your AI use here, or write "no AI used")
+Yoonha: I used Codex (OpenAI) to make parts of my write-up clearer and more natural. I also used it for help with some of the code for the time-based analysis, including classifying records as day or night and calculating average daily counts for weekday and weekend groups. This helped me check that my calculations matched the time definitions in my notebook and explain what the results meant for each research question.
