@@ -33,7 +33,7 @@ The analysis uses three public BPD datasets, stored unmodified in `data/raw/`:
 
 The raw files cover different periods (the stop data starts in 2024, while collisions and calls go back further), so every analysis restricts the data to **January 2024 through December 2025**. All analyses use the same fixed snapshot of the files in this repository, so results do not change when BPD updates its portal.
 
-### Data  
+### Key Definitions & Preprocessing
 
 - **Stops are counted once per stop, not once per person.** The stop file has one row per person stopped, so we deduplicate on the stop record ID.
 - **Traffic stops** are stops with a traffic violation type recorded.
@@ -44,12 +44,12 @@ The raw files cover different periods (the stop data starts in 2024, while colli
 
 | # | Question | Author | Notebook |
 |---|----------|--------|----------|
-| 1 | Do high-collision blocks correspond to areas with more traffic stops and calls for service? | Jolene | `notebooks/jolene_spatial_academic.ipynb` |
-| 2 | How do collisions, calls, and stops shift between UC Berkeley semesters and breaks? | Jolene | `notebooks/jolene_spatial_academic.ipynb` |
+| 1 | Do high-collision blocks correspond to areas with more traffic stops and calls for service? | Jolene | [`notebooks/jolene_spatial_academic.ipynb`](notebooks/jolene_spatial_academic.ipynb) |
+| 2 | How do collisions, calls, and stops shift between UC Berkeley semesters and breaks? | Jolene | [`notebooks/jolene_spatial_academic.ipynb`](notebooks/jolene_spatial_academic.ipynb) |
 | 3 | How do day/night ratios differ across traffic stops, collisions, and traffic-related calls? | Yoonha | [Time patterns](notebooks/time_patterns.ipynb) |
 | 4 | How do daily volume and composition differ between Monday-Thursday and Friday-Sunday? | Yoonha | [Time patterns](notebooks/time_patterns.ipynb) |
-| 5 | Do months with more traffic stops show fewer injury or severe collisions, in the same month or the next? | Lisa | `notebooks/stops_vs_injury_collisions.ipynb` |
-| 6 | How do daily stops, collisions, and calls on Cal home football Saturdays compare with non-game Saturdays? | Lisa | `notebooks/football_saturdays.ipynb` |
+| 5 | Do months with more traffic stops show fewer injury or severe collisions, in the same month or the next? | Lisa | [`notebooks/stops_vs_injury_collisions.ipynb`](notebooks/stops_vs_injury_collisions.ipynb) |
+| 6 | How do daily stops, collisions, and calls on Cal home football Saturdays compare with non-game Saturdays? | Lisa | [`notebooks/football_saturdays.ipynb`](notebooks/football_saturdays.ipynb) |
 
 ## Team Member Findings
 
@@ -65,8 +65,9 @@ See each notebook for the full analysis, figures, and limitations.
 
     final-project-3-team-12/
     ├── data/
-    │   ├── raw/                  # original BPD CSV files
-    │   └── processed/            # saved tables produced by the notebooks
+    │   ├── README.md             # raw data sources and snapshot dates
+    │   ├── processed/            # saved tables produced by the notebooks
+    │   └── raw/                  # original BPD CSV files
     ├── figures/                  # saved figures used in the report
     ├── notebooks/                # analysis notebooks, main narrative, contributions
     ├── src/                      # reusable functions with docstrings
