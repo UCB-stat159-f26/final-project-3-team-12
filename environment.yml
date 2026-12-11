@@ -1,0 +1,15 @@
+name: stat159-final
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - scipy
+  - pytest
+  - jupyter
+  - ipykernel
+  - nbconvert
