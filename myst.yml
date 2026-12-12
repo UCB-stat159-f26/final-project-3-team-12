@@ -3,8 +3,10 @@ project:
   title: Berkeley Police Transparency Data Analysis
   github: https://github.com/UCB-stat159-f26/final-project-3-team-12
   toc:
-    - file: README.md
-      title: Project overview
+    - file: index.md
+      title: Home
+    - file: notebooks/main_report.ipynb
+      title: Main report
     - title: Analysis notebooks
       children:
         - file: notebooks/jolene_spatial_academic.ipynb
@@ -15,7 +17,12 @@ project:
           title: Traffic stops and injury collisions
         - file: notebooks/football_saturdays.ipynb
           title: Cal football Saturdays
+    - file: README.md
+      title: Data and reproducibility
     - file: notebooks/author_contributions.ipynb
       title: Team contributions
 site:
   template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
+  options:
+      logo_text: Berkeley Traffic Safety
+      style: ./styles.css
